@@ -73,3 +73,43 @@ function speakChinese(text) {
 
   window.speechSynthesis.speak(speech);
 }
+const startSpeaking = document.getElementById("startSpeaking");
+const speechResult = document.getElementById("speechResult");
+
+if (startSpeaking && speechResult) {
+  const SpeechRecognition =
+    window.SpeechRecognition || window.webkitSpeechRecognition;
+
+  if (!SpeechRecognition) {
+    startSpeaking.disabled = true;
+    speechResult.textContent =
+      "Speech recognition is not supported in this browser.";
+  } else {
+    const recognition = new SpeechRecognition();
+
+    recognition.lang = "zh-CN";
+    recognition.continuous = false;
+    recognition.interimResults = true;
+
+    startSpeaking.addEventListener("click", () => {
+      speechResult.textContent = "Listening... Speak Chinese now.";
+      startSpeaking.textContent = "🎤 Listening...";
+      recognition.start();
+    });
+
+    recognition.onresult = (event) => {
+      const result = event.results[0][0].transcript;
+      speechResult.textContent = "You said: " + result;
+    };
+
+    recognition.onend = () => {
+      startSpeaking.textContent = "🎤 Start Speaking";
+    };
+
+    recognition.onerror = (event) => {
+      speechResult.textContent =
+        "Microphone error: " + event.error;
+      startSpeaking.textContent = "🎤 Start Speaking";
+    };
+  }
+}
