@@ -347,3 +347,45 @@ footer {
   }
 }
 
+.speaking-practice {
+  background: linear-gradient(135deg, #102744, #091525);
+  border: 1px solid #244765;
+  border-radius: 18px;
+  padding: 28px 20px;
+  margin: 35px 0;
+  text-align: center;
+}
+
+.speaking-practice h2 {
+  color: #ffffff;
+  margin-bottom: 12px;
+}
+
+.speaking-practice p {
+  color: #a9bdd3;
+  margin-bottom: 22px;
+  line-height: 1.6;
+}
+
+#startSpeaking {
+  background: #20b9df;
+  color: #061321;
+  border: none;
+  border-radius: 12px;
+  padding: 15px 25px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+#speechResult {
+  background: #0a192a;
+  border: 1px solid #25415e;
+  border-radius: 12px;
+  color: #ffffff;
+  padding: 18px;
+  margin-top: 22px;
+  min-height: 55px;
+  line-height: 1.6;
+}
+
