@@ -232,4 +232,124 @@ footer {
   font-weight: bold;
 }
 
+/* LINGUANOVA TRANSLATOR DESIGN */
+
+.translator-section {
+  background: #050d1c;
+  color: white;
+  padding: 80px 7%;
+}
+
+.translator-heading {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.translator-heading span {
+  color: #55c8ff;
+  letter-spacing: 3px;
+  font-size: 12px;
+}
+
+.translator-heading h2 {
+  font-size: 38px;
+  margin: 15px 0;
+}
+
+.translator-heading p {
+  color: #aabbd2;
+}
+
+.translator-box {
+  max-width: 850px;
+  margin: auto;
+  padding: 30px;
+  background: #102341;
+  border: 1px solid #24466c;
+  border-radius: 18px;
+}
+
+.translator-controls {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 20px;
+  align-items: center;
+}
+
+.translator-controls select {
+  flex: 1;
+  min-width: 0;
+  padding: 14px;
+  background: #071329;
+  color: white;
+  border: 1px solid #315477;
+  border-radius: 8px;
+}
+
+#swapLanguages {
+  background: #168bd0;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 18px;
+  font-size: 20px;
+}
+
+#sourceText {
+  width: 100%;
+  min-height: 160px;
+  padding: 18px;
+  background: #071329;
+  color: white;
+  border: 1px solid #315477;
+  border-radius: 10px;
+  resize: vertical;
+  box-sizing: border-box;
+  font-size: 16px;
+}
+
+#translateButton {
+  width: 100%;
+  margin-top: 18px;
+  padding: 15px;
+  background: #168bd0;
+  color: white;
+  border: none;
+  border-radius: 9px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+#translationResult {
+  margin-top: 20px;
+  padding: 20px;
+  min-height: 65px;
+  background: #071329;
+  border: 1px solid #315477;
+  border-radius: 10px;
+  color: #ffffff;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 500px) {
+  .translator-section {
+    padding: 55px 5%;
+  }
+
+  .translator-box {
+    padding: 18px;
+  }
+
+  .translator-controls {
+    gap: 7px;
+  }
+
+  .translator-controls select {
+    padding: 10px 5px;
+    font-size: 13px;
+  }
+}
+
 
