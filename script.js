@@ -46,3 +46,30 @@ const revealObserver = new IntersectionObserver(entries => {
 sections.forEach(section => {
   revealObserver.observe(section);
 });
+
+function speakChinese(text) {
+  if (!("speechSynthesis" in window)) {
+    alert("Voice is not supported in this browser.");
+    return;
+  }
+
+  window.speechSynthesis.cancel();
+
+  const speech = new SpeechSynthesisUtterance(text);
+
+  speech.lang = "zh-CN";
+  speech.rate = 0.8;
+  speech.pitch = 1;
+
+  const voices = window.speechSynthesis.getVoices();
+
+  const chineseVoice = voices.find(voice =>
+    voice.lang.toLowerCase().startsWith("zh")
+  );
+
+  if (chineseVoice) {
+    speech.voice = chineseVoice;
+  }
+
+  window.speechSynthesis.speak(speech);
+}
