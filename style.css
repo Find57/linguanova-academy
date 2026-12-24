@@ -228,3 +228,122 @@ footer {
     padding: 65px 6%;
   }
 }
+
+/* FUTURISTIC VOCABULARY CENTER */
+
+.vocabulary-section {
+  padding: 90px 7%;
+  background:
+    radial-gradient(ellipse at top, #0b2850, #030817 70%);
+  text-align: center;
+  overflow: hidden;
+}
+
+.vocabulary-heading span {
+  color: #28c5ff;
+  letter-spacing: 4px;
+  font-size: 12px;
+}
+
+.vocabulary-heading h2 {
+  font-size: clamp(30px, 5vw, 48px);
+  margin: 20px 0;
+  color: white;
+  text-shadow: 0 0 20px #168bd0;
+}
+
+.vocabulary-heading p {
+  color: #a9c2df;
+  margin-bottom: 45px;
+}
+
+.vocabulary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 25px;
+  max-width: 1100px;
+  margin: auto;
+}
+
+.word-card {
+  padding: 30px 20px;
+  background: linear-gradient(145deg, #102b50, #071326);
+  border: 1px solid #1769a3;
+  border-radius: 20px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 0 20px #087bd022;
+  transition: transform .4s, box-shadow .4s, border-color .4s;
+  animation: cardAppear .8s ease both;
+}
+
+.word-card:hover {
+  transform: translateY(-12px) rotateX(5deg);
+  border-color: #36caff;
+  box-shadow: 0 0 30px #168bd077;
+}
+
+.word-emoji {
+  font-size: 48px;
+  margin-bottom: 18px;
+  animation: emojiFloat 3s ease-in-out infinite;
+}
+
+.chinese-word {
+  color: #43c8ff;
+  font-size: 38px;
+  font-weight: bold;
+  text-shadow: 0 0 18px #168bd0;
+}
+
+.pinyin {
+  color: #a6dfff;
+  margin: 12px 0;
+  font-size: 17px;
+}
+
+.english {
+  color: white;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.urdu {
+  color: #b6cce3;
+  font-size: 18px;
+  margin-top: 10px;
+}
+
+.word-level {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 7px 14px;
+  border: 1px solid #168bd0;
+  border-radius: 30px;
+  color: #39caff;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+@keyframes emojiFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-9px); }
+}
+
+@keyframes cardAppear {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .word-card, .word-emoji {
+    animation: none;
+  }
+}
+
