@@ -113,3 +113,19 @@ if (startSpeaking && speechResult) {
     };
   }
 }
+
+const answerOptions = document.querySelectorAll(".answer-option");
+const listeningResult = document.getElementById("listeningResult");
+
+answerOptions.forEach(option => {
+  option.addEventListener("click", () => {
+    if (option.dataset.answer === "Hello") {
+      listeningResult.textContent = "✓ Correct! 你好 means Hello.";
+      listeningResult.style.color = "#36d6a0";
+    } else {
+      listeningResult.textContent = "✗ Try again! Listen carefully.";
+      listeningResult.style.color = "#ff7185";
+    }
+  });
+});
+
