@@ -93,5 +93,41 @@
   </div>
 </section>
 
+<section class="translator-section" id="translator">
+  <div class="translator-heading">
+    <span>SMART LANGUAGE TOOL</span>
+    <h2>Language Translator</h2>
+    <p>Translate between English, Chinese and Urdu.</p>
+  </div>
+
+  <div class="translator-box">
+    <div class="translator-controls">
+      <select id="sourceLanguage">
+        <option value="en">English</option>
+        <option value="zh-CN">Chinese</option>
+        <option value="ur">Urdu</option>
+      </select>
+
+      <button id="swapLanguages" type="button">⇄</button>
+
+      <select id="targetLanguage">
+        <option value="zh-CN">Chinese</option>
+        <option value="ur">Urdu</option>
+        <option value="en">English</option>
+      </select>
+    </div>
+
+    <textarea id="sourceText" placeholder="Enter your text here..."></textarea>
+
+    <button id="translateButton" type="button">
+      Translate Now →
+    </button>
+
+    <div id="translationResult">
+      Your translation will appear here.
+    </div>
+  </div>
+</section>
+
 </body>
 </html>
