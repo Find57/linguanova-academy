@@ -1,1 +1,161 @@
 
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #071326;
+  color: #fff;
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+}
+
+.navbar {
+  min-height: 75px;
+  padding: 18px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #0b1b33;
+  border-bottom: 1px solid #1d3453;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: 800;
+  color: white;
+  text-decoration: none;
+}
+
+.logo span {
+  color: #48a9ff;
+}
+
+.menu-toggle {
+  color: white;
+  background: transparent;
+  border: 1px solid #315274;
+  border-radius: 8px;
+  padding: 8px 13px;
+  font-size: 22px;
+}
+
+.hero {
+  min-height: 580px;
+  padding: 100px 8% 65px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  background: radial-gradient(circle at 80% 20%, #153b66, #071326 55%);
+}
+
+.tagline {
+  color: #50b5ff;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 3px;
+  margin-bottom: 20px;
+}
+
+.hero h1 {
+  font-size: clamp(38px, 8vw, 65px);
+  line-height: 1.15;
+  margin-bottom: 22px;
+}
+
+.hero h1 span {
+  color: #55b8ff;
+}
+
+.hero-text {
+  max-width: 490px;
+  color: #b5c5d9;
+  font-size: 16px;
+  margin-bottom: 30px;
+}
+
+.primary-btn {
+  display: inline-block;
+  background: #1689e8;
+  color: white;
+  padding: 14px 25px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.languages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 45px;
+}
+
+.languages div {
+  background: #122944;
+  border: 1px solid #294967;
+  padding: 10px 16px;
+  border-radius: 25px;
+  font-size: 14px;
+}
+
+.courses {
+  padding: 75px 8%;
+  background: #0a192d;
+}
+
+.courses h2 {
+  font-size: 32px;
+  margin-bottom: 30px;
+}
+
+.course-card {
+  background: #102541;
+  border: 1px solid #244568;
+  border-radius: 14px;
+  padding: 25px;
+  margin-bottom: 18px;
+  transition: 0.3s;
+}
+
+.course-card:hover {
+  border-color: #42aaff;
+  transform: translateY(-4px);
+}
+
+.course-card h3 {
+  color: #62bdff;
+  margin-bottom: 10px;
+  font-size: 20px;
+}
+
+.course-card p {
+  color: #b5c5d9;
+}
+
+footer {
+  padding: 25px 15px;
+  text-align: center;
+  background: #061020;
+  color: #8499b2;
+  font-size: 13px;
+}
+
+@media (max-width: 600px) {
+  .hero {
+    min-height: 530px;
+    padding-top: 75px;
+  }
+
+  .courses h2 {
+    font-size: 27px;
+  }
+}
+
