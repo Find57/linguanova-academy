@@ -159,3 +159,77 @@ footer {
   }
 }
 
+/* LINGUANOVA ACADEMY DASHBOARD */
+
+.academy-dashboard {
+  padding: 80px 7%;
+  background: #071329;
+  color: #ffffff;
+  min-height: 500px;
+}
+
+.academy-header {
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto 50px;
+}
+
+.academy-tag {
+  color: #55c8ff;
+  letter-spacing: 4px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.academy-header h1 {
+  font-size: clamp(32px, 6vw, 55px);
+  margin: 20px 0;
+}
+
+.academy-header p {
+  color: #aabbd2;
+  line-height: 1.7;
+}
+
+.language-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 24px;
+  max-width: 1100px;
+  margin: auto;
+}
+
+.language-card {
+  background: #102341;
+  border: 1px solid #24466c;
+  border-radius: 18px;
+  padding: 30px;
+  transition: 0.3s ease;
+}
+
+.language-card:hover {
+  transform: translateY(-7px);
+  border-color: #55c8ff;
+}
+
+.language-card h2 {
+  color: #ffffff;
+  font-size: 25px;
+}
+
+.language-card p {
+  color: #aabbd2;
+  margin-bottom: 25px;
+}
+
+.language-card button {
+  background: #168bd0;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 22px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+
