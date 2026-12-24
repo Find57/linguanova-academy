@@ -66,3 +66,28 @@ if (translateBtn) {
   });
 }
 
+// LANGUAGE SWAP FUNCTION
+
+const swapBtn = document.getElementById("swapLanguages");
+
+if (swapBtn) {
+  swapBtn.addEventListener("click", () => {
+    const source = document.getElementById("sourceLanguage");
+    const target = document.getElementById("targetLanguage");
+
+    const previousSource = source.value;
+
+    source.value = target.value;
+    target.value = previousSource;
+
+    const input = document.getElementById("sourceText");
+    const output = document.getElementById("translationResult");
+
+    input.value = output.textContent === "Your translation will appear here."
+      ? input.value
+      : output.textContent;
+
+    output.textContent = "Your translation will appear here.";
+  });
+}
+
