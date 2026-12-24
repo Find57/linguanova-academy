@@ -1,93 +1,48 @@
-document.addEventListener("DOMContentLoaded", function () {
 
-  // Mobile menu button
-  const menuToggle = document.getElementById("menuToggle");
-  const courses = document.getElementById("courses");
+/* LINGUANOVA INTERACTIVE SYSTEM */
 
-  if (menuToggle && courses) {
-    menuToggle.addEventListener("click", function () {
-      courses.scrollIntoView({
-        behavior: "smooth"
-      });
-    });
-  }
+const menuToggle = document.getElementById("menuToggle");
+const mainMenu = document.getElementById("mainMenu");
 
-  // Update copyright year
-  const footer = document.querySelector("footer");
+menuToggle.addEventListener("click", () => {
+  mainMenu.classList.toggle("active");
 
-  if (footer) {
-    footer.innerHTML =
-      "© " + new Date().getFullYear() +
-      " LinguaNova Academy. All Rights Reserved.";
-  }
-
+  menuToggle.textContent =
+    mainMenu.classList.contains("active") ? "✕" : "☰";
 });
 
-// LINGUANOVA TRANSLATION ENGINE
+document.querySelectorAll("#mainMenu a").forEach(link => {
+  link.addEventListener("click", () => {
+    mainMenu.classList.remove("active");
+    menuToggle.textContent = "☰";
+  });
+});
 
-const translateBtn = document.getElementById("translateButton");
+/* HERO ANIMATION */
 
-if (translateBtn) {
-  translateBtn.addEventListener("click", async () => {
-    const source = document.getElementById("sourceLanguage").value;
-    const target = document.getElementById("targetLanguage").value;
-    const input = document.getElementById("sourceText").value.trim();
-    const output = document.getElementById("translationResult");
+const heroSymbol = document.querySelector(".hero-symbol");
 
-    if (!input) {
-      output.textContent = "Please enter some text first.";
-      return;
-    }
-
-    if (source === target) {
-      output.textContent = input;
-      return;
-    }
-
-    output.textContent = "Translating...";
-
-    try {
-      const url = "https://api.mymemory.translated.net/get?q="
-        + encodeURIComponent(input)
-        + "&langpair="
-        + source + "|" + target;
-
-      const response = await fetch(url);
-      const data = await response.json();
-
-      if (data.responseStatus === 200) {
-        output.textContent = data.responseData.translatedText;
-      } else {
-        output.textContent = "Translation unavailable. Please try again.";
-      }
-    } catch (error) {
-      output.textContent = "Connection error. Please try again.";
-    }
+if (heroSymbol) {
+  heroSymbol.addEventListener("click", () => {
+    heroSymbol.style.transform = "rotateY(360deg)";
+    setTimeout(() => {
+      heroSymbol.style.transform = "";
+    }, 800);
   });
 }
 
-// LANGUAGE SWAP FUNCTION
+/* SCROLL REVEAL */
 
-const swapBtn = document.getElementById("swapLanguages");
+const sections = document.querySelectorAll(".section");
 
-if (swapBtn) {
-  swapBtn.addEventListener("click", () => {
-    const source = document.getElementById("sourceLanguage");
-    const target = document.getElementById("targetLanguage");
-
-    const previousSource = source.value;
-
-    source.value = target.value;
-    target.value = previousSource;
-
-    const input = document.getElementById("sourceText");
-    const output = document.getElementById("translationResult");
-
-    input.value = output.textContent === "Your translation will appear here."
-      ? input.value
-      : output.textContent;
-
-    output.textContent = "Your translation will appear here.";
+const revealObserver = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("visible");
+    }
   });
-}
+}, { threshold: 0.15 });
 
+sections.forEach(section => {
+  revealObserver.observe(section);
+});
