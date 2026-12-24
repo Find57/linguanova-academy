@@ -22,3 +22,47 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
 });
+
+// LINGUANOVA TRANSLATION ENGINE
+
+const translateBtn = document.getElementById("translateButton");
+
+if (translateBtn) {
+  translateBtn.addEventListener("click", async () => {
+    const source = document.getElementById("sourceLanguage").value;
+    const target = document.getElementById("targetLanguage").value;
+    const input = document.getElementById("sourceText").value.trim();
+    const output = document.getElementById("translationResult");
+
+    if (!input) {
+      output.textContent = "Please enter some text first.";
+      return;
+    }
+
+    if (source === target) {
+      output.textContent = input;
+      return;
+    }
+
+    output.textContent = "Translating...";
+
+    try {
+      const url = "https://api.mymemory.translated.net/get?q="
+        + encodeURIComponent(input)
+        + "&langpair="
+        + source + "|" + target;
+
+      const response = await fetch(url);
+      const data = await response.json();
+
+      if (data.responseStatus === 200) {
+        output.textContent = data.responseData.translatedText;
+      } else {
+        output.textContent = "Translation unavailable. Please try again.";
+      }
+    } catch (error) {
+      output.textContent = "Connection error. Please try again.";
+    }
+  });
+}
+
