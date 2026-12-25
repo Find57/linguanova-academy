@@ -151,6 +151,7 @@ function searchVocabulary() {
       ? ""
       : "none";
   });
+  updateWordCount();
 }
 function filterCategory(category) {
   const cards = document.querySelectorAll(".word-card");
@@ -166,4 +167,13 @@ function filterCategory(category) {
   });
 
   document.getElementById("vocabularySearch").value = "";
+}
+function updateWordCount() {
+  const cards = document.querySelectorAll(".word-card");
+  const visibleCards = [...cards].filter(card =>
+    card.style.display !== "none"
+  );
+
+  document.getElementById("wordCount").textContent =
+    visibleCards.length;
 }
