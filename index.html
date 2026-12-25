@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -50,9 +49,7 @@
   </div>
 
   <div class="vocabulary-search">
-    <input
-      type="text"
-      id="vocabularySearch"
+    <input type="text" id="vocabularySearch"
       placeholder="🔍 Search Chinese, Pinyin or English..."
       onkeyup="searchVocabulary()">
   </div>
@@ -70,7 +67,6 @@
   <div class="hsk-section">
     <h2>Choose Your Chinese Level</h2>
     <p>Start learning from beginner to advanced.</p>
-
     <div class="hsk-levels">
       <button onclick="filterHSK('HSK 1')">HSK 1</button>
       <button onclick="filterHSK('HSK 2')">HSK 2</button>
@@ -81,73 +77,64 @@
     </div>
   </div>
 
-<!-- HSK 1 LEARNING DASHBOARD -->
-
-<section class="hsk-dashboard">
-
-  <div class="dashboard-heading">
-    <span>YOUR LEARNING JOURNEY</span>
-    <h2>HSK 1 Dashboard</h2>
-    <p>Master Modern Chinese Step by Step</p>
-  </div>
-
-  <div class="dashboard-progress">
-    <div class="progress-info">
-      <span>Overall Progress</span>
-      <strong id="overallProgress">0%</strong>
-    </div>
-    <div class="progress-track">
-      <div id="overallProgressBar"></div>
-    </div>
-  </div>
-
-  <div class="dashboard-grid">
-
-    <div class="dashboard-card">
-      <span>📚</span>
-      <h3>Vocabulary</h3>
-      <strong id="vocabularyProgress">0/300</strong>
-      <p>Words to learn</p>
+  <section class="hsk-dashboard">
+    <div class="dashboard-heading">
+      <span>YOUR LEARNING JOURNEY</span>
+      <h2>HSK 1 Dashboard</h2>
+      <p>Master Modern Chinese Step by Step</p>
     </div>
 
-    <div class="dashboard-card">
-      <span>✍️</span>
-      <h3>Characters</h3>
-      <strong id="characterProgress">0/246</strong>
-      <p>Characters to recognize</p>
+    <div class="dashboard-progress">
+      <div class="progress-info">
+        <span>Overall Progress</span>
+        <strong id="overallProgress">0%</strong>
+      </div>
+      <div class="progress-track">
+        <div id="overallProgressBar"></div>
+      </div>
     </div>
 
-    <div class="dashboard-card">
-      <span>📖</span>
-      <h3>Grammar</h3>
-      <strong id="grammarProgress">0</strong>
-      <p>Lessons completed</p>
+    <div class="dashboard-grid">
+      <div class="dashboard-card">
+        <span>📚</span>
+        <h3>Vocabulary</h3>
+        <strong id="vocabularyProgress">0/300</strong>
+        <p>Words to learn</p>
+      </div>
+      <div class="dashboard-card">
+        <span>✍️</span>
+        <h3>Characters</h3>
+        <strong id="characterProgress">0/246</strong>
+        <p>Characters to recognize</p>
+      </div>
+      <div class="dashboard-card">
+        <span>📖</span>
+        <h3>Grammar</h3>
+        <strong id="grammarProgress">0</strong>
+        <p>Lessons completed</p>
+      </div>
+      <div class="dashboard-card">
+        <span>🎯</span>
+        <h3>Practice</h3>
+        <strong id="practiceProgress">0</strong>
+        <p>Activities completed</p>
+      </div>
     </div>
-
-    <div class="dashboard-card">
-      <span>🎯</span>
-      <h3>Practice</h3>
-      <strong id="practiceProgress">0</strong>
-      <p>Activities completed</p>
-    </div>
-
-  </div>
-
-</section>
+  </section>
 
   <div class="vocabulary-count">
-    <span id="wordCount">9</span> Words Available
+    <span id="wordCount">20</span> Words Available
   </div>
 
   <div class="vocabulary-grid">
 
     <div class="word-card" data-category="greetings" data-hsk="HSK 1">
       <div class="word-emoji">👋</div>
-      <div class="chinese-word"></div>
+      <div class="chinese-word">你好</div>
       <div class="pinyin">Nǐ hǎo</div>
       <button class="speak-btn" onclick="speakChinese('你好')">🔊 Listen</button>
       <div class="english">Hello</div>
-      <div class="urdu" lang="ur" dir="rtl">ہیلو / سلام</div>
+      <div class="urdu" lang="ur" dir="rtl">سلام</div>
       <span class="word-level">BEGINNER</span>
     </div>
 
@@ -161,6 +148,126 @@
       <span class="word-level">BEGINNER</span>
     </div>
 
+    <div class="word-card" data-category="greetings" data-hsk="HSK 1">
+      <div class="word-emoji">😊</div>
+      <div class="chinese-word">再见</div>
+      <div class="pinyin">Zàijiàn</div>
+      <button class="speak-btn" onclick="speakChinese('再见')">🔊 Listen</button>
+      <div class="english">Goodbye</div>
+      <div class="urdu" lang="ur" dir="rtl">خدا حافظ</div>
+      <span class="word-level">BEGINNER</span>
+    </div>
+
+    <div class="word-card" data-category="greetings" data-hsk="HSK 1">
+      <div class="word-emoji">🙏</div>
+      <div class="chinese-word">请</div>
+      <div class="pinyin">Qǐng</div>
+      <button class="speak-btn" onclick="speakChinese('请')">🔊 Listen</button>
+      <div class="english">Please</div>
+      <div class="urdu" lang="ur" dir="rtl">براہ کرم</div>
+      <span class="word-level">BEGINNER</span>
+    </div>
+
+    <div class="word-card" data-category="numbers" data-hsk="HSK 1">
+      <div class="word-emoji">1️⃣</div>
+      <div class="chinese-word">一</div>
+      <div class="pinyin">Yī</div>
+      <button class="speak-btn" onclick="speakChinese('一')">🔊 Listen</button>
+      <div class="english">One</div>
+      <div class="urdu" lang="ur" dir="rtl">ایک</div>
+      <span class="word-level">BEGINNER</span>
+    </div>
+
+    <div class="word-card" data-category="numbers" data-hsk="HSK 1">
+      <div class="word-emoji">2️⃣</div>
+      <div class="chinese-word">二</div>
+      <div class="pinyin">Èr</div>
+      <button class="speak-btn" onclick="speakChinese('二')">🔊 Listen</button>
+      <div class="english">Two</div>
+      <div class="urdu" lang="ur" dir="rtl">دو</div>
+      <span class="word-level">BEGINNER</span>
+    </div>
+
+    <div class="word-card" data-category="numbers" data-hsk="HSK 1">
+      <div class="word-emoji">3️⃣</div>
+      <div class="chinese-word">三</div>
+      <div class="pinyin">Sān</div>
+      <button class="speak-btn" onclick="speakChinese('三')">🔊 Listen</button>
+      <div class="english">Three</div>
+      <div class="urdu" lang="ur" dir="rtl">تین</div>
+      <span class="word-level">BEGINNER</span>
+    </div>
+
+    <div class="word-card" data-category="numbers" data-hsk="HSK 1">
+      <div class="word-emoji">4️⃣</div>
+      <div class="chinese-word">四</div>
+      <div class="pinyin">Sì</div>
+      <button class="speak-btn" onclick="speakChinese('四')">🔊 Listen</button>
+      <div class="english">Four</div>
+      <div class="urdu" lang="ur" dir="rtl">چار</div>
+      <span class="word-level">BEGINNER</span>
+    </div>
+
+    <div class="word-card" data-category="numbers" data-hsk="HSK 1">
+      <div class="word-emoji">5️⃣</div>
+      <div class="chinese-word">五</div>
+      <div class="pinyin">Wǔ</div>
+      <button class="speak-btn" onclick="speakChinese('五')">🔊 Listen</button>
+      <div class="english">Five</div>
+      <div class="urdu" lang="ur" dir="rtl">پانچ</div>
+      <span class="word-level">BEGINNER</span>
+    </div>
+
+    <div class="word-card" data-category="numbers" data-hsk="HSK 1">
+      <div class="word-emoji">6️⃣</div>
+      <div class="chinese-word">六</div>
+      <div class="pinyin">Liù</div>
+      <button class="speak-btn" onclick="speakChinese('六')">🔊 Listen</button>
+      <div class="english">Six</div>
+      <div class="urdu" lang="ur" dir="rtl">چھ</div>
+      <span class="word-level">BEGINNER</span>
+    </div>
+
+    <div class="word-card" data-category="numbers" data-hsk="HSK 1">
+      <div class="word-emoji">7️⃣</div>
+      <div class="chinese-word">七</div>
+      <div class="pinyin">Qī</div>
+      <button class="speak-btn" onclick="speakChinese('七')">🔊 Listen</button>
+      <div class="english">Seven</div>
+      <div class="urdu" lang="ur" dir="rtl">سات</div>
+      <span class="word-level">BEGINNER</span>
+    </div>
+
+    <div class="word-card" data-category="numbers" data-hsk="HSK 1">
+      <div class="word-emoji">8️⃣</div>
+      <div class="chinese-word">八</div>
+      <div class="pinyin">Bā</div>
+      <button class="speak-btn" onclick="speakChinese('八')">🔊 Listen</button>
+      <div class="english">Eight</div>
+      <div class="urdu" lang="ur" dir="rtl">آٹھ</div>
+      <span class="word-level">BEGINNER</span>
+    </div>
+
+    <div class="word-card" data-category="numbers" data-hsk="HSK 1">
+      <div class="word-emoji">9️⃣</div>
+      <div class="chinese-word">九</div>
+      <div class="pinyin">Jiǔ</div>
+      <button class="speak-btn" onclick="speakChinese('九')">🔊 Listen</button>
+      <div class="english">Nine</div>
+      <div class="urdu" lang="ur" dir="rtl">نو</div>
+      <span class="word-level">BEGINNER</span>
+    </div>
+
+    <div class="word-card" data-category="numbers" data-hsk="HSK 1">
+      <div class="word-emoji">🔟</div>
+      <div class="chinese-word">十</div>
+      <div class="pinyin">Shí</div>
+      <button class="speak-btn" onclick="speakChinese('十')">🔊 Listen</button>
+      <div class="english">Ten</div>
+      <div class="urdu" lang="ur" dir="rtl">دس</div>
+      <span class="word-level">BEGINNER</span>
+    </div>
+
     <div class="word-card" data-category="daily" data-hsk="HSK 1">
       <div class="word-emoji">❤️</div>
       <div class="chinese-word">爱</div>
@@ -169,11 +276,7 @@
       <div class="english">Love</div>
       <div class="urdu" lang="ur" dir="rtl">محبت</div>
       <span class="word-level">BEGINNER</span>
-      
-<button class="learned-btn" onclick="toggleLearned(this)">
-  ✓ Mark as Learned
-</button>
-      
+      <button class="learned-btn" onclick="toggleLearned(this)">✓ Mark as Learned</button>
     </div>
 
     <div class="word-card" data-category="daily" data-hsk="HSK 1">
@@ -248,19 +351,15 @@
   <section class="listening-practice">
     <h2>🎧 Chinese Listening Practice</h2>
     <p>Listen carefully and choose the correct meaning.</p>
-
     <div class="listening-card">
       <div class="listening-emoji">🔊</div>
       <h3>Listen to the Chinese word</h3>
-
       <button onclick="speakChinese('你好')">▶ Play Audio</button>
-
       <div class="listening-options">
         <button class="answer-option" data-answer="Hello">Hello</button>
         <button class="answer-option" data-answer="Thank you">Thank you</button>
         <button class="answer-option" data-answer="Goodbye">Goodbye</button>
       </div>
-
       <p id="listeningResult">Choose your answer.</p>
     </div>
   </section>
