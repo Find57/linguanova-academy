@@ -433,3 +433,27 @@ button[onclick^="speakChinese"]:hover {
 .vocabulary-search input::placeholder {
   color: #91a6c5;
 }
+.vocabulary-categories {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin: 25px 0;
+}
+
+.vocabulary-categories button {
+  background: #101c35;
+  color: #ffffff;
+  border: 1px solid #24558c;
+  border-radius: 25px;
+  padding: 10px 18px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.vocabulary-categories button:hover {
+  background: #176bff;
+  border-color: #16baff;
+  box-shadow: 0 0 15px rgba(22,186,255,0.3);
+}
