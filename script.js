@@ -1,22 +1,25 @@
 
 /* LINGUANOVA INTERACTIVE SYSTEM */
 
+/* MOBILE MENU */
+
 const menuToggle = document.getElementById("menuToggle");
 const mainMenu = document.getElementById("mainMenu");
 
-menuToggle.addEventListener("click", () => {
-  mainMenu.classList.toggle("active");
-
-  menuToggle.textContent =
-    mainMenu.classList.contains("active") ? "✕" : "☰";
-});
-
-document.querySelectorAll("#mainMenu a").forEach(link => {
-  link.addEventListener("click", () => {
-    mainMenu.classList.remove("active");
-    menuToggle.textContent = "☰";
+if (menuToggle && mainMenu) {
+  menuToggle.addEventListener("click", () => {
+    mainMenu.classList.toggle("active");
+    menuToggle.textContent =
+      mainMenu.classList.contains("active") ? "✕" : "☰";
   });
-});
+
+  document.querySelectorAll("#mainMenu a").forEach(link => {
+    link.addEventListener("click", () => {
+      mainMenu.classList.remove("active");
+      menuToggle.textContent = "☰";
+    });
+  });
+}
 
 /* HERO ANIMATION */
 
@@ -35,19 +38,21 @@ if (heroSymbol) {
 
 const sections = document.querySelectorAll(".section");
 
-const revealObserver = new IntersectionObserver(entries => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add("visible");
-    }
-  });
-}, { threshold: 0.15 });
+if ("IntersectionObserver" in window) {
+  const revealObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+      }
+    });
+  }, { threshold: 0.15 });
 
-sections.forEach(section => {
-  revealObserver.observe(section);
-});
+  sections.forEach(section => revealObserver.observe(section));
+}
 
-function speakChinese(text) {
+/* CHINESE PRONUNCIATION */
+
+function speakChinese(word) {
   if (!("speechSynthesis" in window)) {
     alert("Voice is not supported in this browser.");
     return;
@@ -55,24 +60,82 @@ function speakChinese(text) {
 
   window.speechSynthesis.cancel();
 
-  const speech = new SpeechSynthesisUtterance(text);
-
+  const speech = new SpeechSynthesisUtterance(word);
   speech.lang = "zh-CN";
   speech.rate = 0.8;
   speech.pitch = 1;
 
   const voices = window.speechSynthesis.getVoices();
-
   const chineseVoice = voices.find(voice =>
     voice.lang.toLowerCase().startsWith("zh")
   );
 
-  if (chineseVoice) {
-    speech.voice = chineseVoice;
-  }
+  if (chineseVoice) speech.voice = chineseVoice;
 
   window.speechSynthesis.speak(speech);
 }
+
+/* VOCABULARY FILTER SYSTEM */
+
+let selectedCategory = "all";
+let selectedHSK = "all";
+
+function applyVocabularyFilters() {
+  const searchInput = document.getElementById("vocabularySearch");
+  const searchText = searchInput ? searchInput.value.toLowerCase().trim() : "";
+
+  const cards = document.querySelectorAll(".word-card");
+
+  cards.forEach(card => {
+    const content = card.textContent.toLowerCase();
+    const categoryMatch =
+      selectedCategory === "all" ||
+      card.dataset.category === selectedCategory;
+
+    const hskMatch =
+      selectedHSK === "all" ||
+      card.dataset.hsk === selectedHSK;
+
+    const searchMatch = content.includes(searchText);
+
+    card.style.display =
+      categoryMatch && hskMatch && searchMatch ? "" : "none";
+  });
+
+  updateWordCount();
+}
+
+function searchVocabulary() {
+  applyVocabularyFilters();
+}
+
+function filterCategory(category) {
+  selectedCategory = category;
+  applyVocabularyFilters();
+}
+
+function filterHSK(level) {
+  selectedHSK = level;
+  applyVocabularyFilters();
+}
+
+/* VOCABULARY COUNTER */
+
+function updateWordCount() {
+  const cards = document.querySelectorAll(".word-card");
+  const visibleCards = [...cards].filter(card =>
+    card.style.display !== "none"
+  );
+
+  const counter = document.getElementById("wordCount");
+
+  if (counter) {
+    counter.textContent = visibleCards.length;
+  }
+}
+
+/* SPEAKING PRACTICE */
+
 const startSpeaking = document.getElementById("startSpeaking");
 const speechResult = document.getElementById("speechResult");
 
@@ -94,10 +157,15 @@ if (startSpeaking && speechResult) {
     startSpeaking.addEventListener("click", () => {
       speechResult.textContent = "Listening... Speak Chinese now.";
       startSpeaking.textContent = "🎤 Listening...";
-      recognition.start();
+
+      try {
+        recognition.start();
+      } catch (error) {
+        speechResult.textContent = "Please try again.";
+      }
     });
 
-    recognition.onresult = (event) => {
+    recognition.onresult = event => {
       const result = event.results[0][0].transcript;
       speechResult.textContent = "You said: " + result;
     };
@@ -106,7 +174,7 @@ if (startSpeaking && speechResult) {
       startSpeaking.textContent = "🎤 Start Speaking";
     };
 
-    recognition.onerror = (event) => {
+    recognition.onerror = event => {
       speechResult.textContent =
         "Microphone error: " + event.error;
       startSpeaking.textContent = "🎤 Start Speaking";
@@ -114,79 +182,29 @@ if (startSpeaking && speechResult) {
   }
 }
 
+/* LISTENING QUIZ */
+
 const answerOptions = document.querySelectorAll(".answer-option");
 const listeningResult = document.getElementById("listeningResult");
 
 answerOptions.forEach(option => {
   option.addEventListener("click", () => {
+    if (!listeningResult) return;
+
     if (option.dataset.answer === "Hello") {
-      listeningResult.textContent = "✓ Correct! 你好 means Hello.";
+      listeningResult.textContent =
+        "✓ Correct! 你好 means Hello.";
       listeningResult.style.color = "#36d6a0";
     } else {
-      listeningResult.textContent = "✗ Try again! Listen carefully.";
+      listeningResult.textContent =
+        "✗ Try again! Listen carefully.";
       listeningResult.style.color = "#ff7185";
     }
   });
 });
-function speakChinese(word) {
-  const speech = new SpeechSynthesisUtterance(word);
 
-  speech.lang = "zh-CN";
-  speech.rate = 0.8;
-  speech.pitch = 1;
+/* INITIALIZE VOCABULARY */
 
-  window.speechSynthesis.cancel();
-  window.speechSynthesis.speak(speech);
-}
-function searchVocabulary() {
-  const input = document.getElementById("vocabularySearch");
-  const filter = input.value.toLowerCase();
-
-  const cards = document.querySelectorAll(".word-card");
-
-  cards.forEach(card => {
-    const content = card.textContent.toLowerCase();
-
-    card.style.display = content.includes(filter)
-      ? ""
-      : "none";
-  });
-  updateWordCount();
-}
-function filterCategory(category) {
-  const cards = document.querySelectorAll(".word-card");
-
-  cards.forEach(card => {
-    const cardCategory = card.dataset.category;
-
-    if (category === "all" || cardCategory === category) {
-      card.style.display = "";
-    } else {
-      card.style.display = "none";
-    }
-  });
-
-  document.getElementById("vocabularySearch").value = "";
-  updateWordCount();
-}
-function updateWordCount() {
-  const cards = document.querySelectorAll(".word-card");
-  const visibleCards = [...cards].filter(card =>
-    card.style.display !== "none"
-  );
-
-  document.getElementById("wordCount").textContent =
-    visibleCards.length;
-}
-function filterHSK(level) {
-  const cards = document.querySelectorAll(".word-card");
-
-  cards.forEach(card => {
-    card.style.display =
-      card.dataset.hsk === level ? "" : "none";
-  });
-
-  document.getElementById("vocabularySearch").value = "";
-
-  updateWordCount();
-}
+document.addEventListener("DOMContentLoaded", () => {
+  applyVocabularyFilters();
+});
