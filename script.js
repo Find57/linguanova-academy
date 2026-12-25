@@ -138,3 +138,17 @@ function speakChinese(word) {
   window.speechSynthesis.cancel();
   window.speechSynthesis.speak(speech);
 }
+function searchVocabulary() {
+  const input = document.getElementById("vocabularySearch");
+  const filter = input.value.toLowerCase();
+
+  const cards = document.querySelectorAll(".word-card");
+
+  cards.forEach(card => {
+    const content = card.textContent.toLowerCase();
+
+    card.style.display = content.includes(filter)
+      ? ""
+      : "none";
+  });
+}
