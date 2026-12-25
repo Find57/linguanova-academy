@@ -500,3 +500,111 @@ button[onclick^="speakChinese"]:hover {
   transform: translateY(-2px);
 }
 
+/* HSK 1 DASHBOARD */
+
+.hsk-dashboard {
+  margin: 35px 0;
+  padding: 30px 20px;
+  background: linear-gradient(145deg, #08152d, #101f3d);
+  border: 1px solid #1c4775;
+  border-radius: 22px;
+}
+
+.dashboard-heading {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.dashboard-heading span {
+  color: #16baff;
+  font-size: 11px;
+  letter-spacing: 3px;
+}
+
+.dashboard-heading h2 {
+  color: #ffffff;
+  font-size: 27px;
+  margin: 12px 0;
+}
+
+.dashboard-heading p {
+  color: #a9bddb;
+  font-size: 14px;
+}
+
+.dashboard-progress {
+  margin-bottom: 28px;
+}
+
+.progress-info {
+  display: flex;
+  justify-content: space-between;
+  color: #ffffff;
+  margin-bottom: 12px;
+  font-size: 14px;
+}
+
+.progress-info strong {
+  color: #16baff;
+}
+
+.progress-track {
+  height: 10px;
+  background: #1b3151;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+#overallProgressBar {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, #087de0, #16d5ff);
+  border-radius: 20px;
+  transition: width 0.5s ease;
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+.dashboard-card {
+  padding: 20px 12px;
+  text-align: center;
+  background: #102442;
+  border: 1px solid #244c77;
+  border-radius: 16px;
+}
+
+.dashboard-card span {
+  font-size: 27px;
+}
+
+.dashboard-card h3 {
+  color: #ffffff;
+  font-size: 15px;
+  margin: 12px 0;
+}
+
+.dashboard-card strong {
+  color: #16baff;
+  font-size: 20px;
+}
+
+.dashboard-card p {
+  color: #9db3d1;
+  font-size: 12px;
+  margin-bottom: 0;
+}
+
+@media (max-width: 400px) {
+  .hsk-dashboard {
+    padding: 22px 12px;
+  }
+
+  .dashboard-card {
+    padding: 16px 8px;
+  }
+}
+
