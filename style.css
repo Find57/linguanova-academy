@@ -388,4 +388,21 @@ footer {
   min-height: 55px;
   line-height: 1.6;
 }
+button[onclick^="speakChinese"] {
+  background: linear-gradient(135deg, #08b9e8, #176bff);
+  color: #ffffff;
+  border: none;
+  border-radius: 20px;
+  padding: 8px 16px;
+  margin: 8px 0;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 0 12px rgba(0, 180, 255, 0.3);
+  transition: 0.3s ease;
+}
 
+button[onclick^="speakChinese"]:hover {
+  transform: scale(1.06);
+  box-shadow: 0 0 20px #08b9e8;
+}
