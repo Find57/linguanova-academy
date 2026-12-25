@@ -178,3 +178,15 @@ function updateWordCount() {
   document.getElementById("wordCount").textContent =
     visibleCards.length;
 }
+function filterHSK(level) {
+  const cards = document.querySelectorAll(".word-card");
+
+  cards.forEach(card => {
+    card.style.display =
+      card.dataset.hsk === level ? "" : "none";
+  });
+
+  document.getElementById("vocabularySearch").value = "";
+
+  updateWordCount();
+}
