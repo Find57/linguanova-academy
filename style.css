@@ -470,3 +470,33 @@ button[onclick^="speakChinese"]:hover {
   font-weight: 700;
   text-shadow: 0 0 10px rgba(25, 186, 255, 0.5);
 }
+
+.hsk-levels {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin: 25px 0;
+}
+
+.hsk-btn {
+  background: #101c35;
+  color: #dceaff;
+  border: 1px solid #24558c;
+  border-radius: 12px;
+  padding: 12px 22px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.hsk-btn:hover,
+.hsk-btn.active {
+  background: linear-gradient(135deg, #087de0, #13b9ed);
+  color: #ffffff;
+  border-color: #13b9ed;
+  box-shadow: 0 0 16px rgba(19, 185, 237, 0.3);
+  transform: translateY(-2px);
+}
+
