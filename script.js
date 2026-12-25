@@ -82,12 +82,15 @@ let selectedHSK = "all";
 
 function applyVocabularyFilters() {
   const searchInput = document.getElementById("vocabularySearch");
-  const searchText = searchInput ? searchInput.value.toLowerCase().trim() : "";
+  const searchText = searchInput
+    ? searchInput.value.toLowerCase().trim()
+    : "";
 
   const cards = document.querySelectorAll(".word-card");
 
   cards.forEach(card => {
     const content = card.textContent.toLowerCase();
+
     const categoryMatch =
       selectedCategory === "all" ||
       card.dataset.category === selectedCategory;
@@ -116,6 +119,16 @@ function filterCategory(category) {
 
 function filterHSK(level) {
   selectedHSK = level;
+
+  document.querySelectorAll(".hsk-btn").forEach(button => {
+    const buttonLevel = button.textContent.trim();
+
+    button.classList.toggle(
+      "active",
+      buttonLevel === (level === "all" ? "All Levels" : level)
+    );
+  });
+
   applyVocabularyFilters();
 }
 
@@ -123,6 +136,7 @@ function filterHSK(level) {
 
 function updateWordCount() {
   const cards = document.querySelectorAll(".word-card");
+
   const visibleCards = [...cards].filter(card =>
     card.style.display !== "none"
   );
@@ -207,4 +221,5 @@ answerOptions.forEach(option => {
 
 document.addEventListener("DOMContentLoaded", () => {
   applyVocabularyFilters();
+  filterHSK("all");
 });
