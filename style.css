@@ -457,3 +457,16 @@ button[onclick^="speakChinese"]:hover {
   border-color: #16baff;
   box-shadow: 0 0 15px rgba(22,186,255,0.3);
 }
+.vocabulary-count {
+  text-align: center;
+  color: #a9c5e8;
+  font-size: 14px;
+  margin: 15px 0 20px;
+}
+
+.vocabulary-count span {
+  color: #19baff;
+  font-size: 22px;
+  font-weight: 700;
+  text-shadow: 0 0 10px rgba(25, 186, 255, 0.5);
+}
