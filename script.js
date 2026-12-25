@@ -223,3 +223,55 @@ document.addEventListener("DOMContentLoaded", () => {
   applyVocabularyFilters();
   filterHSK("all");
 });
+
+/* HSK 1 DASHBOARD PROGRESS */
+
+function updateHSK1Dashboard() {
+  const totalVocabulary = 300;
+  const totalCharacters = 246;
+  const totalGrammar = 70;
+
+  const completedVocabulary = document.querySelectorAll(
+    '.word-card[data-hsk="HSK 1"].learned'
+  ).length;
+
+  const completedCharacters = 0;
+  const completedGrammar = 0;
+  const completedPractice = 0;
+
+  const vocabularyPercent =
+    (completedVocabulary / totalVocabulary) * 100;
+
+  const characterPercent =
+    (completedCharacters / totalCharacters) * 100;
+
+  const grammarPercent =
+    (completedGrammar / totalGrammar) * 100;
+
+  const overall = Math.round(
+    (vocabularyPercent + characterPercent + grammarPercent) / 3
+  );
+
+  document.getElementById("vocabularyProgress").textContent =
+    completedVocabulary + "/" + totalVocabulary;
+
+  document.getElementById("characterProgress").textContent =
+    completedCharacters + "/" + totalCharacters;
+
+  document.getElementById("grammarProgress").textContent =
+    completedGrammar + "/" + totalGrammar;
+
+  document.getElementById("practiceProgress").textContent =
+    completedPractice;
+
+  document.getElementById("overallProgress").textContent =
+    overall + "%";
+
+  document.getElementById("overallProgressBar").style.width =
+    overall + "%";
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  updateHSK1Dashboard();
+});
+
