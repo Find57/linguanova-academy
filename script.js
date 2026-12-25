@@ -128,4 +128,13 @@ answerOptions.forEach(option => {
     }
   });
 });
+function speakChinese(word) {
+  const speech = new SpeechSynthesisUtterance(word);
 
+  speech.lang = "zh-CN";
+  speech.rate = 0.8;
+  speech.pitch = 1;
+
+  window.speechSynthesis.cancel();
+  window.speechSynthesis.speak(speech);
+}
