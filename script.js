@@ -167,6 +167,7 @@ function filterCategory(category) {
   });
 
   document.getElementById("vocabularySearch").value = "";
+  updateWordCount();
 }
 function updateWordCount() {
   const cards = document.querySelectorAll(".word-card");
