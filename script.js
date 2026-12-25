@@ -152,3 +152,18 @@ function searchVocabulary() {
       : "none";
   });
 }
+function filterCategory(category) {
+  const cards = document.querySelectorAll(".word-card");
+
+  cards.forEach(card => {
+    const cardCategory = card.dataset.category;
+
+    if (category === "all" || cardCategory === category) {
+      card.style.display = "";
+    } else {
+      card.style.display = "none";
+    }
+  });
+
+  document.getElementById("vocabularySearch").value = "";
+}
